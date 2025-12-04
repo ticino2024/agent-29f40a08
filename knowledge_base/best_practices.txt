@@ -1,0 +1,9 @@
+Kanban Standups
+- Keep updates under 90 seconds.
+- Highlight blockers explicitly.
+- Call out WIP limit violations so the agent can help rebalance.
+
+Analytics Guidelines
+- Track throughput week over week to surface delivery variance early.
+- Watch overdue tasks and due dates slipping past sprint boundaries.
+- Tie every risk to a mitigation owner before end of day.
