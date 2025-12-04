@@ -1,0 +1,57 @@
+ [build-system]
+ requires = ["setuptools>=65", "wheel"]
+ build-backend = "setuptools.build_meta"
+
+ [project]
+ name = "kanban-agent"
+ version = "0.1.0"
+ description = "LangChain-powered task management backend for collaborative kanban workflows"
+ readme = "README.md"
+ requires-python = ">=3.9"
+ dependencies = [
+   "fastapi>=0.110,<0.115",
+   "uvicorn[standard]>=0.23",
+   "sqlalchemy[asyncio]>=2.0.30,<2.1",
+   "asyncpg>=0.29",
+   "alembic>=1.13",
+   "passlib[bcrypt]>=1.7.4",
+   "python-jose[cryptography]>=3.3",
+   "pydantic[email]>=2.5",
+   "pydantic-settings>=2.2",
+  "langchain>=0.2.1,<0.3.0",
+  "langchain-openai>=0.1.7,<0.2.0",
+  "langchain-anthropic>=0.1.4,<0.2.0",
+  "langchain-community>=0.2.1,<0.3.0",
+   "chromadb>=0.5.0",
+   "httpx>=0.25",
+   "tenacity>=8.2",
+   "structlog>=24.1",
+   "python-dotenv>=1.0",
+   "orjson>=3.10",
+   "pandas>=2.1",
+   "numpy>=1.24",
+  "redis>=5.0",
+  "aiosqlite>=0.19",
+  "bcrypt>=4.1.2,<5.0"
+ ]
+
+ [project.optional-dependencies]
+ dev = [
+   "pytest>=7.4",
+   "pytest-asyncio>=0.23",
+   "pytest-cov>=4.1",
+   "anyio>=4.2",
+   "ruff>=0.5",
+  "mypy>=1.9",
+  "asgi-lifespan>=2.1"
+ ]
+
+ [tool.pytest.ini_options]
+ minversion = "7.0"
+ addopts = "--maxfail=1 --disable-warnings -q"
+ testpaths = ["tests"]
+ asyncio_mode = "auto"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["tests*"]

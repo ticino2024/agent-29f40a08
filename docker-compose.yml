@@ -1,0 +1,34 @@
+version: "3.10"
+
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./app:/app/app
+      - ./knowledge_base:/app/knowledge_base
+      - ./storage:/app/storage
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/kanban
+      - SYNC_DATABASE_URL_OVERRIDE=postgresql://postgres:postgres@db:5432/kanban
+      - SECRET_KEY=${SECRET_KEY:-changemechangemechangemechangeme}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=kanban
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
